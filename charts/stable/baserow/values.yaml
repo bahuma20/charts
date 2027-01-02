@@ -18,6 +18,8 @@ service:
 baserow:
   # Must be changed. Random string (32 characters recommended).
   secretKey: "PLACEHOLDERSECRETKEYCHANGEME0000"
+  # Must be changed. Random string (32 characters recommended).
+  encryptionKey: "PLACEHOLDERSECRETKEYCHANGEME0000"
 
 workload:
   main:
@@ -83,6 +85,10 @@ workload:
               secretKeyRef:
                 name: secrets
                 key: SECRET_KEY
+            BASEROW_ENCRYPTION_KEY:
+              secretKeyRef:
+                name: secrets
+                key: BASEROW_ENCRYPTION_KEY
 persistence:
   data:
     enabled: true
